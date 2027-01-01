@@ -1,4 +1,4 @@
-module reg (
+module reg_file (
     input wire clk,
     input wire RegWrite, // yetki
     input wire [4:0] ReadReg1,
