@@ -26,6 +26,23 @@ module control_unit (
                 10'b0000000_111: ALUControl = 4'b0010; // AND
                 default: RegWrite = 1'b0;
             endcase
+        end else if (opcode == 7'b0010011) begin
+            RegWrite = 1'b1;
+            case (funct3)
+                3'b000: ALUControl = 4'b0000; // ADDI
+                3'b010: ALUControl = 4'b0101; // SLTI
+                3'b011: ALUControl = 4'b1001; // SLTIU
+                3'b100: ALUControl = 4'b0100; // XORI
+                3'b110: ALUControl = 4'b0011; // ORI
+                3'b111: ALUControl = 4'b0010; // ANDI
+                3'b001: if (funct7 == 7'b0000000) ALUControl = 4'b0110; else RegWrite = 1'b0;
+                3'b101: begin
+                    if (funct7 == 7'b0000000) ALUControl = 4'b0111;
+                    else if (funct7 == 7'b0100000) ALUControl = 4'b1000;
+                    else RegWrite = 1'b0;
+                end
+                default: RegWrite = 1'b0;
+            endcase
         end
     end
 
