@@ -11,6 +11,12 @@ Kart örneği 0x100-0x13f adreslerinde 64 bayt RAM ve 0x200 adresinde LED yazmac
 ## Çekirdek ve sınırlar
 `top` tek çevrimli çekirdektir; komut ve veri bellekleri dışarıdadır. Veri okuması hizalı 32-bit sözcük, yazması byte-enable sinyalleriyle little-endian yapılır. RAM ve x1-x31 reset ile temizlenmez; kullanılmadan önce yazılmalıdır.
 
-Geçersiz komut, hizasız erişim veya veri hatası PC'yi durdurur ve `halted` sinyalini yükseltir. ECALL/EBREAK dahil SYSTEM komutları da durdurur; trap/CSR/interrupt altyapısı yoktur. FENCE bu tek çekirdekli, beklemesiz bellek modelinde işlem yapmaz. Tam ayrıcalıklı RISC-V sistem uyumluluğu iddia edilmez.
+Çekirdek yalnızca makine kipinde çalışır. Geçersiz komut, hizasız hedef veya veri erişimi, veri erişim hatası, ECALL ve EBREAK trap oluşturur; hatalı komutun yan etkileri bastırılır. `halted` çıkışı geriye dönük uyumluluk için tutulur ve 0'dır. FENCE bu tek çekirdekli, beklemesiz bellek modelinde işlem yapmaz.
 
-Gowin sentezi ve yerleştirme/yönlendirme donanım davranışını kanıtlamaz. Simülasyon yapılmadı; LED programı kart üzerinde ayrıca doğrulanmalıdır.
+## Trap ve CSR
+
+CSRRW/CSRRS/CSRRC ve immediate biçimleri ile MRET desteklenir. `mstatus` (MIE/MPIE; MPP=3), `misa` (RV32I), `mie`, `mtvec`, `mscratch`, `mepc`, `mcause`, `mtval`, `mip` ve sıfır dönen kimlik CSR'leri uygulanır. Tanınmayan CSR erişimi ve salt okunur CSR'ye yazma illegal instruction trap üretir. `mtvec` yalnızca direct moddur; reset değeri 0'dır. İşleyici adresi yazılım tarafından ayarlanmalıdır.
+
+Makine external, timer ve software interrupt girişleri `mie` ve `mstatus.MIE` ile etkinleşir. Girişlerin saat alanına senkronlanması entegratörün sorumluluğudur; Tang Nano örneğinde üçü de 0'a bağlıdır. Komut erişim hatası arayüzü ve sayaç CSR'leri yoktur. Tam ayrıcalıklı RISC-V uyumluluğu iddia edilmez.
+
+Gowin sentezi ve yerleştirme/yönlendirme donanım davranışını kanıtlamaz. Simülasyon yapılmadı; kart ROM örneği RAM/LED yolunu sınar, trap/CSR işlevlerini doğrulamaz.
