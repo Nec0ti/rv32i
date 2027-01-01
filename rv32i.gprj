@@ -7,6 +7,8 @@
     <FileList>
         <File path="src/alu.v" type="file.verilog" enable="1"/>
         <File path="src/control_unit.v" type="file.verilog" enable="1"/>
-        <File path="src/reg.v" type="file.verilog" enable="1"/>
+        <File path="src/pc.v" type="file.verilog" enable="1"/>
+        <File path="src/reg_file.v" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
     </FileList>
 </Project>
